@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { LogIn, Mail, Lock, Eye, EyeOff, Palette, ArrowRight, ShieldCheck, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { LogIn, Mail, Lock, Eye, EyeOff, Palette, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
@@ -8,23 +8,28 @@ import { useForm } from '../../hooks/useForm';
 import InputField from '../common/InputField';
 import Button from '../common/Button';
 
+const BINARY_THEMES = [
+  { id: 'dark', name: 'Dark Mode' },
+  { id: 'light', name: 'Light Mode' }
+];
+
 export default function LoginPage() {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const { theme, setTheme, themes } = useTheme();
-  const { showSuccess, showError } = useToast();
+  const { theme, setTheme } = useTheme();
+  const { showSuccess } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [formGlobalError, setFormGlobalError] = useState('');
 
-  // Password Reset Modal State
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotSuccess, setForgotSuccess] = useState(false);
   const [forgotError, setForgotError] = useState('');
 
-  // Form Handling with validation strategies
+  const activeTheme = theme === 'light' ? 'light' : 'dark';
+
   const {
     values,
     errors,
@@ -43,7 +48,12 @@ export default function LoginPage() {
         required: true,
         label: 'University Email or Roll Number',
         validate: (val) => {
-          if (val && val.includes('@') && !val.trim().toLowerCase().endsWith('@apex.edu') && !val.trim().toLowerCase().endsWith('@apex.edu.in')) {
+          const trimmed = (val || '').trim();
+          if (
+            trimmed.includes('@') &&
+            !trimmed.toLowerCase().endsWith('@apex.edu') &&
+            !trimmed.toLowerCase().endsWith('@apex.edu.in')
+          ) {
             return 'Only official university email ending in @apex.edu allowed.';
           }
           return '';
@@ -58,7 +68,7 @@ export default function LoginPage() {
     onSubmit: async (formValues) => {
       setFormGlobalError('');
       try {
-        const user = await login(formValues.identifier, formValues.password);
+        const user = await login(formValues.identifier.trim(), formValues.password, { rememberMe });
         showSuccess(`Welcome back, ${user.name}!`);
         navigate('/dashboard');
       } catch (err) {
@@ -70,11 +80,12 @@ export default function LoginPage() {
   const handleForgotPasswordSubmit = (e) => {
     e.preventDefault();
     setForgotError('');
-    if (!forgotEmail.trim()) {
+    const normalized = forgotEmail.trim().toLowerCase();
+    if (!normalized) {
       setForgotError('Please enter your University Email address.');
       return;
     }
-    if (!forgotEmail.trim().toLowerCase().endsWith('@apex.edu')) {
+    if (!normalized.endsWith('@apex.edu') && !normalized.endsWith('@apex.edu.in')) {
       setForgotError('Only official university email addresses ending with @apex.edu are permitted.');
       return;
     }
@@ -83,21 +94,20 @@ export default function LoginPage() {
 
   return (
     <div className="auth-wrapper">
-      {/* Background Decorative Glows */}
       <div className="auth-bg-blob auth-blob-1" />
       <div className="auth-bg-blob auth-blob-2" />
 
-      {/* Top Floating Bar for Theme Selection via ThemeContext */}
       <div className="auth-top-bar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Palette size={16} style={{ color: 'var(--primary)' }} />
           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Theme:</span>
           <select
-            value={theme}
-            onChange={(e) => setTheme(e.target.value)}
+            value={activeTheme}
+            onChange={(e) => setTheme(e.target.value === 'light' ? 'light' : 'dark')}
             className="auth-theme-select"
+            aria-label="Select theme mode"
           >
-            {themes.map((t) => (
+            {BINARY_THEMES.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
               </option>
@@ -108,7 +118,6 @@ export default function LoginPage() {
 
       <div className="auth-card-container">
         <div className="dashboard-card auth-card">
-          {/* Header Brand */}
           <div className="auth-header">
             <div className="auth-logo-badge">
               <span>AU</span>
@@ -121,7 +130,6 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Global Error Banner */}
           {formGlobalError && (
             <div className="auth-alert-error">
               <AlertCircle size={18} style={{ flexShrink: 0 }} />
@@ -129,7 +137,6 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Form with Reusable Components */}
           <form onSubmit={handleSubmit} className="auth-form">
             <InputField
               label="Student Email or Roll Number"
@@ -170,8 +177,25 @@ export default function LoginPage() {
               }
             />
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '-4px', marginBottom: '14px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginTop: '-4px',
+                marginBottom: '14px'
+              }}
+            >
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  cursor: 'pointer',
+                  fontSize: '0.85rem',
+                  color: 'var(--text-muted)'
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={rememberMe}
@@ -186,6 +210,7 @@ export default function LoginPage() {
                 onClick={() => {
                   setShowForgotPasswordModal(true);
                   setForgotSuccess(false);
+                  setForgotError('');
                   setForgotEmail(values.identifier.includes('@') ? values.identifier : '');
                 }}
                 className="auth-link-btn"
@@ -206,7 +231,6 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          {/* Footer Switcher */}
           <div className="auth-card-footer">
             <span className="text-muted" style={{ fontSize: '0.875rem' }}>
               Don't have a student account?
@@ -219,11 +243,12 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Forgot Password Modal */}
       {showForgotPasswordModal && (
         <div className="auth-modal-overlay">
           <div className="dashboard-card auth-modal-card">
-            <h3 className="heading-md" style={{ marginBottom: '8px' }}>Reset Student Password</h3>
+            <h3 className="heading-md" style={{ marginBottom: '8px' }}>
+              Reset Student Password
+            </h3>
             <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '16px' }}>
               Enter your registered Apex University email address to receive password reset instructions.
             </p>
@@ -240,9 +265,11 @@ export default function LoginPage() {
                 <CheckCircle2 size={42} style={{ color: 'var(--accent-green)', margin: '0 auto 12px' }} />
                 <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-heading)' }}>Reset Link Sent!</h4>
                 <p className="text-muted" style={{ fontSize: '0.85rem', marginTop: '6px' }}>
-                  If an account exists for <strong>{forgotEmail}</strong>, instructions to reset your password have been sent to your university inbox.
+                  If an account exists for <strong>{forgotEmail}</strong>, instructions to reset your password have been
+                  sent to your university inbox.
                 </p>
                 <button
+                  type="button"
                   className="btn-primary"
                   style={{ marginTop: '16px', width: '100%', justifyContent: 'center' }}
                   onClick={() => setShowForgotPasswordModal(false)}
@@ -276,10 +303,7 @@ export default function LoginPage() {
                   >
                     Cancel
                   </button>
-                  <button
-                    type="submit"
-                    className="btn-primary"
-                  >
+                  <button type="submit" className="btn-primary">
                     Send Reset Link
                   </button>
                 </div>

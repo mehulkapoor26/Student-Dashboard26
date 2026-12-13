@@ -9,23 +9,50 @@ import InputField from '../common/InputField';
 import SelectField from '../common/SelectField';
 import Button from '../common/Button';
 
+const BINARY_THEMES = [
+  { id: 'dark', name: 'Dark Mode' },
+  { id: 'light', name: 'Light Mode' }
+];
+
+const PROGRAMS = [
+  {
+    value: 'B.Tech in Artificial Intelligence & Machine Learning',
+    label: 'B.Tech in Artificial Intelligence & Machine Learning',
+    dept: 'School of Computer Science & Tech'
+  },
+  {
+    value: 'B.Tech in Computer Science & Engineering',
+    label: 'B.Tech in Computer Science & Engineering',
+    dept: 'School of Computer Science & Tech'
+  },
+  {
+    value: 'B.Tech in Data Science & Big Data Analytics',
+    label: 'B.Tech in Data Science & Big Data Analytics',
+    dept: 'School of Computing & Informatics'
+  },
+  {
+    value: 'B.Tech in Electronics & Communication',
+    label: 'B.Tech in Electronics & Communication',
+    dept: 'School of Electrical & Electronics'
+  },
+  {
+    value: 'B.Tech in Mechanical & Robotics Engineering',
+    label: 'B.Tech in Mechanical & Robotics Engineering',
+    dept: 'School of Mechanical Sciences'
+  }
+];
+
 export default function SignupPage() {
   const navigate = useNavigate();
   const { signup } = useAuth();
-  const { theme, setTheme, themes } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { showSuccess } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formGlobalError, setFormGlobalError] = useState('');
 
-  const programs = [
-    { value: 'B.Tech in Artificial Intelligence & Machine Learning', label: 'B.Tech in Artificial Intelligence & Machine Learning', dept: 'School of Computer Science & Tech' },
-    { value: 'B.Tech in Computer Science & Engineering', label: 'B.Tech in Computer Science & Engineering', dept: 'School of Computer Science & Tech' },
-    { value: 'B.Tech in Data Science & Big Data Analytics', label: 'B.Tech in Data Science & Big Data Analytics', dept: 'School of Computing & Informatics' },
-    { value: 'B.Tech in Electronics & Communication', label: 'B.Tech in Electronics & Communication', dept: 'School of Electrical & Electronics' },
-    { value: 'B.Tech in Mechanical & Robotics Engineering', label: 'B.Tech in Mechanical & Robotics Engineering', dept: 'School of Mechanical Sciences' }
-  ];
+  const activeTheme = theme === 'light' ? 'light' : 'dark';
 
   const {
     values,
@@ -40,7 +67,7 @@ export default function SignupPage() {
       name: '',
       rollNumber: '',
       email: '',
-      program: programs[0].value,
+      program: PROGRAMS[0].value,
       password: '',
       confirmPassword: '',
       agreeTerms: true
@@ -79,15 +106,16 @@ export default function SignupPage() {
     onSubmit: async (formValues) => {
       setFormGlobalError('');
       try {
-        const foundProg = programs.find((p) => p.value === formValues.program);
+        const cleanRoll = formValues.rollNumber.trim();
+        const foundProg = PROGRAMS.find((p) => p.value === formValues.program);
         const newUser = await signup({
           name: formValues.name.trim(),
-          rollNumber: formValues.rollNumber.trim(),
+          rollNumber: cleanRoll,
           email: formValues.email.trim(),
           department: foundProg ? foundProg.dept : 'School of Computer Science & Tech',
           program: formValues.program,
           password: formValues.password.trim(),
-          section: 'U25-' + formValues.rollNumber.trim().slice(-2) || 'U25-A1',
+          section: `U25-${cleanRoll.slice(-2) || 'A1'}`,
           mentor: 'Dr. S. K. Narayan'
         });
 
@@ -101,21 +129,20 @@ export default function SignupPage() {
 
   return (
     <div className="auth-wrapper">
-      {/* Background Decorative Glows */}
       <div className="auth-bg-blob auth-blob-1" />
       <div className="auth-bg-blob auth-blob-2" />
 
-      {/* Top Floating Bar */}
       <div className="auth-top-bar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Palette size={16} style={{ color: 'var(--primary)' }} />
           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Theme:</span>
           <select
-            value={theme}
-            onChange={(e) => setTheme(e.target.value)}
+            value={activeTheme}
+            onChange={(e) => setTheme(e.target.value === 'light' ? 'light' : 'dark')}
             className="auth-theme-select"
+            aria-label="Select theme mode"
           >
-            {themes.map((t) => (
+            {BINARY_THEMES.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
               </option>
@@ -126,7 +153,6 @@ export default function SignupPage() {
 
       <div className="auth-card-container" style={{ maxWidth: '540px' }}>
         <div className="dashboard-card auth-card">
-          {/* Header Brand */}
           <div className="auth-header">
             <div className="auth-logo-badge">
               <span>AU</span>
@@ -139,7 +165,6 @@ export default function SignupPage() {
             </p>
           </div>
 
-          {/* Global Error Banner */}
           {formGlobalError && (
             <div className="auth-alert-error">
               <AlertCircle size={18} style={{ flexShrink: 0 }} />
@@ -147,7 +172,6 @@ export default function SignupPage() {
             </div>
           )}
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="auth-grid-2">
               <InputField
@@ -198,7 +222,7 @@ export default function SignupPage() {
               value={values.program}
               onChange={handleChange}
               onBlur={handleBlur}
-              options={programs}
+              options={PROGRAMS}
               icon={BookOpen}
             />
 
@@ -251,7 +275,16 @@ export default function SignupPage() {
             </div>
 
             <div style={{ marginTop: '2px', marginBottom: '8px' }}>
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '0.825rem', color: 'var(--text-muted)' }}>
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '8px',
+                  cursor: 'pointer',
+                  fontSize: '0.825rem',
+                  color: 'var(--text-muted)'
+                }}
+              >
                 <input
                   type="checkbox"
                   name="agreeTerms"
@@ -282,7 +315,6 @@ export default function SignupPage() {
             </Button>
           </form>
 
-          {/* Footer Switcher */}
           <div className="auth-card-footer">
             <span className="text-muted" style={{ fontSize: '0.875rem' }}>
               Already registered your student account?

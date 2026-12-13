@@ -1,16 +1,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Palette, LogOut, Bell, ShoppingBag, User } from 'lucide-react';
+import { Palette, LogOut, Bell, ShoppingBag } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { selectCartCount } from '../store/cartSlice';
 
+const ALLOWED_THEMES = [
+  { id: 'dark', name: 'Dark Mode', icon: '🌙' },
+  { id: 'light', name: 'Light Mode', icon: '☀️' }
+];
+
 export default function Header({ onLogout }) {
   const { currentUser } = useAuth();
-  const { theme, setTheme, themes } = useTheme();
+  const { theme, setTheme } = useTheme();
   const cartCount = useSelector(selectCartCount);
 
+  const activeTheme = theme === 'light' ? 'light' : 'dark';
   const studentName = currentUser?.name || 'Student';
   const initialLetter = studentName.charAt(0).toUpperCase();
   const deptLabel = currentUser?.department ? `Student • ${currentUser.department}` : 'Student • CSE Dept';
@@ -32,13 +38,14 @@ export default function Header({ onLogout }) {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        {/* Theme Switcher Selector from ThemeContext */}
+        {/* Theme Switcher Selector (Dark & Light Mode Only) */}
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--bg-subtle)', padding: '6px 12px', borderRadius: '20px', border: '1px solid var(--border-color)' }}>
           <Palette size={16} style={{ color: 'var(--primary)' }} />
           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Theme:</span>
           <select
-            value={theme}
-            onChange={(e) => setTheme(e.target.value)}
+            value={activeTheme}
+            onChange={(e) => setTheme(e.target.value === 'light' ? 'light' : 'dark')}
+            aria-label="Select theme mode"
             style={{
               background: 'transparent',
               border: 'none',
@@ -49,7 +56,7 @@ export default function Header({ onLogout }) {
               outline: 'none'
             }}
           >
-            {themes.map((t) => (
+            {ALLOWED_THEMES.map((t) => (
               <option key={t.id} value={t.id} style={{ background: 'var(--bg-card)', color: 'var(--text-main)' }}>
                 {t.icon} {t.name}
               </option>

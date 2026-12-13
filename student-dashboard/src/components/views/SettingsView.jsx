@@ -12,7 +12,7 @@ export default function SettingsView({ onLogout: propLogout }) {
 
   const themeDescriptions = {
     light: 'Crisp, bright daylight theme with clear high-contrast typography.',
-    dark: 'Rich dusky twilight palette with sunset amber and violet gradients.'
+    dark: 'Sleek deep navy and slate layout with cool blue accents for reduced eye strain.'
   };
 
   const handleSelectTheme = (themeId) => {

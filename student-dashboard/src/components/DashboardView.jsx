@@ -147,8 +147,8 @@ export default function DashboardView({ setActiveTab, currentUser: propUser }) {
               >
                 <span style={{ fontSize: '1rem' }}>💡</span>
                 <span>
-                  Maintain <strong>>75% attendance</strong> to avoid detention during Term-End exams.
-                </span>
+  Maintain <strong>&gt;75% attendance</strong> to avoid detention during Term-End exams.
+</span>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '24px' }}>

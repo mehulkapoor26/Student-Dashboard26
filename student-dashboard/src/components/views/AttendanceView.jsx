@@ -542,12 +542,12 @@ export default function AttendanceView() {
                         </span>
                       ) : (
                         <span>
-                          Detention Warning! Attendance is {stats.projectedPercentage}% (< 75%). You must attend{' '}
-                          <strong style={{ color: '#ef4444', fontSize: '0.95rem' }}>
-                            {stats.neededToCross75} more consecutive {subject.shortName || subject.name} lectures
-                          </strong>{' '}
-                          to reach 75%.
-                        </span>
+  Detention Warning! Attendance is {stats.projectedPercentage}% (&lt; 75%). You must attend{' '}
+  <strong style={{ color: '#ef4444', fontSize: '0.95rem' }}>
+    {stats.neededToCross75} more consecutive {subject.shortName || subject.name} lectures
+  </strong>{' '}
+  to reach 75%.
+</span>
                       )}
                     </div>
                   </div>

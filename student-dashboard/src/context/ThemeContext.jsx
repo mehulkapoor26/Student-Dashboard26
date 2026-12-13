@@ -3,20 +3,20 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export const THEMES = [
-  { id: 'light', name: 'Light Mode', icon: '☀️' },
-  { id: 'dark', name: 'Dark Mode', icon: '🌙' }
+  { id: 'dark', name: 'Dark Mode', icon: '🌙' },
+  { id: 'light', name: 'Light Mode', icon: '☀️' }
 ];
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     const saved = localStorage.getItem('academix_theme');
-    if (saved === 'dark' || saved === 'sunset') return 'dark';
-    return 'light';
+    return saved === 'light' ? 'light' : 'dark';
   });
 
   const setTheme = (newTheme) => {
-    setThemeState(newTheme);
-    localStorage.setItem('academix_theme', newTheme);
+    const safeTheme = newTheme === 'light' ? 'light' : 'dark';
+    setThemeState(safeTheme);
+    localStorage.setItem('academix_theme', safeTheme);
   };
 
   useEffect(() => {

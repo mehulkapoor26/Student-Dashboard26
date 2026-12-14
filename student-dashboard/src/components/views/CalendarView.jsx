@@ -57,10 +57,10 @@ export default function CalendarView() {
     },
     {
       id: 4,
-      date: '02 Oct 2026',
+      date: '25 Dec 2026',
       dayNum: 2,
       time: 'Full Day',
-      title: 'Gandhi Jayanti Holiday',
+      title: 'Christmas',
       type: 'Holiday',
       location: 'Campus Closed',
       status: 'Upcoming',

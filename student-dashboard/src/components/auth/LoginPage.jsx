@@ -143,7 +143,7 @@ export default function LoginPage() {
               name="identifier"
               placeholder="e.g. rohit.verma@apex.edu or 25109928"
               value={values.identifier}
-              onChange={handleChange}
+              onChange={(e) => { if (formGlobalError) setFormGlobalError(""); handleChange(e); }}
               onBlur={handleBlur}
               error={errors.identifier}
               touched={touched.identifier}

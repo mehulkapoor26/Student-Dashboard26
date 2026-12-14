@@ -59,6 +59,12 @@ export default function MyInfoView({ currentUser: propUser, onUpdateUser: propUp
   const [formData, setFormData] = useState(initialStudentData);
 
   useEffect(() => {
+    if (!saveSuccess) return;
+    const timer = setTimeout(() => setSaveSuccess(false), 4000);
+    return () => clearTimeout(timer);
+  }, [saveSuccess]);
+
+  useEffect(() => {
     if (!isEditing) {
       setFormData(initialStudentData);
     }

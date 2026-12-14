@@ -16,12 +16,12 @@ import {
 } from 'lucide-react';
 
 export default function CalendarView() {
-  const [currentMonth, setCurrentMonth] = useState('September 2026');
+  const [currentMonth, setCurrentMonth] = useState('December 2026');
 
   const events = [
     {
       id: 1,
-      date: '12 Sep 2026',
+      date: '12 Dec 2026',
       dayNum: 12,
       time: '11:59 PM',
       title: 'DBMS Assignment 3 Submission',
@@ -33,7 +33,7 @@ export default function CalendarView() {
     },
     {
       id: 2,
-      date: '17 Sep 2026',
+      date: '17 Dec 2026',
       dayNum: 17,
       time: '02:00 PM - 04:00 PM',
       title: 'Guest Lecture: GenAI & LLM Architecture',
@@ -45,7 +45,7 @@ export default function CalendarView() {
     },
     {
       id: 3,
-      date: '25 Sep 2026',
+      date: '25 Dec 2026',
       dayNum: 25,
       time: '09:30 AM - 12:30 PM',
       title: 'Mid-Term Examinations Begin',

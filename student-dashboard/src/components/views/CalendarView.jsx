@@ -141,7 +141,7 @@ export default function CalendarView() {
           <div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Next Lab</span>
             <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-heading)', marginTop: '2px' }}>GenAI & LLM Architecture</div>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3b82f6' }}>17 Sep • Tomorrow (02:00 PM)</span>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#3b82f6' }}>17 Dec • Tomorrow (02:00 PM)</span>
           </div>
         </div>
 
@@ -286,7 +286,7 @@ export default function CalendarView() {
               Official Datesheet Published for Semester III Examinations
             </strong>
             <p className="text-muted" style={{ fontSize: '0.8rem', margin: '2px 0 0 0' }}>
-              Check seating plan and exam guidelines prior to 25th September.
+              Check seating plan and exam guidelines prior to 25th December.
             </p>
           </div>
         </div>

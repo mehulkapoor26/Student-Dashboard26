@@ -296,7 +296,7 @@ export default function AttendanceView() {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => setSearchQuery(e.target.value.trimStart())}
             placeholder="Search subject, course code, or faculty..."
             aria-label="Search subjects"
             style={{

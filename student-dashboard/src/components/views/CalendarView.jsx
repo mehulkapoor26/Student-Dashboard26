@@ -151,8 +151,8 @@ export default function CalendarView() {
           </div>
           <div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Upcoming Holiday</span>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-heading)', marginTop: '2px' }}>Gandhi Jayanti</div>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#10b981' }}>02 Oct • Campus Closed</span>
+            <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-heading)', marginTop: '2px' }}>Christmas</div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#10b981' }}>25 Dec • Campus Closed</span>
           </div>
         </div>
       </div>

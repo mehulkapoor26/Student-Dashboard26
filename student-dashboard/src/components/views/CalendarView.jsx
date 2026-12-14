@@ -129,8 +129,8 @@ export default function CalendarView() {
           </div>
           <div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Next Major Exam</span>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-heading)', marginTop: '2px' }}>Mid-Term Examinations</div>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ec4899' }}>Starts 25 Sep • In 9 Days</span>
+            <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-heading)', marginTop: '2px' }}>End-Term Examinations</div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ec4899' }}>Starts 12 Dec • In 9 Days</span>
           </div>
         </div>
 

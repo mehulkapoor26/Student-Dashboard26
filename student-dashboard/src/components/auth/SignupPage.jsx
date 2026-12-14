@@ -179,7 +179,7 @@ export default function SignupPage() {
                 name="name"
                 placeholder="e.g. Priya Sharma"
                 value={values.name}
-                onChange={handleChange}
+                onChange={(e) => { if (formGlobalError) setFormGlobalError(""); handleChange(e); }}
                 onBlur={handleBlur}
                 error={errors.name}
                 touched={touched.name}
